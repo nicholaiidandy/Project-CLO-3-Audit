@@ -1,0 +1,16 @@
+[Unit]
+Description=Startup Project CLO 3 Wazuh dan Shuffle
+Wants=network-online.target
+After=network-online.target docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+User=ubuntu
+WorkingDirectory=/home/ubuntu/Audit
+ExecStart=/bin/bash /home/ubuntu/Audit/startup-clo3.sh
+RemainAfterExit=yes
+TimeoutStartSec=30min
+
+[Install]
+WantedBy=multi-user.target

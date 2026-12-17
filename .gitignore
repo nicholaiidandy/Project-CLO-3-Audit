@@ -1,0 +1,10 @@
+.env
+.env.*
+*.log
+*.pem
+*.key
+*.bak
+*.rar
+__pycache__/
+.startup-clo3.lock
+**/wazuh_indexer_ssl_certs/

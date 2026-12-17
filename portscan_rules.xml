@@ -1,0 +1,21 @@
+<group name="local,network,port_scan,">
+
+  <rule id="100050" level="10">
+
+    <if_sid>86600</if_sid>
+
+    <field name="integration">^lab_portscan$</field>
+
+    <field name="event_type">^port_scan$</field>
+
+    <description>Network: Possible TCP port scanning detected from $(src_ip) to $(dst_ip).</description>
+
+    <mitre>
+      <id>T1046</id>
+    </mitre>
+
+    <group>network_discovery,reconnaissance,</group>
+
+  </rule>
+
+</group>
