@@ -1,0 +1,44 @@
+services:
+
+  endpoint-01:
+    build: .
+    container_name: endpoint-01
+    hostname: endpoint-01
+    restart: unless-stopped
+
+    environment:
+      WAZUH_MANAGER: host.docker.internal
+      WAZUH_AGENT_NAME: endpoint-01
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    cap_add:
+      - NET_ADMIN
+
+    networks:
+      - endpoint-network
+
+  endpoint-02:
+    build: .
+    container_name: endpoint-02
+    hostname: endpoint-02
+    restart: unless-stopped
+
+    environment:
+      WAZUH_MANAGER: host.docker.internal
+      WAZUH_AGENT_NAME: endpoint-02
+
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+    cap_add:
+      - NET_ADMIN
+
+    networks:
+      - endpoint-network
+
+networks:
+  endpoint-network:
+    name: clo3-endpoint-network
+    driver: bridge

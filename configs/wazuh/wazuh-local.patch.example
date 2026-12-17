@@ -1,0 +1,30 @@
+diff --git a/single-node/config/wazuh_cluster/wazuh_manager.conf b/single-node/config/wazuh_cluster/wazuh_manager.conf
+index c5f16dd9..31760116 100644
+--- a/single-node/config/wazuh_cluster/wazuh_manager.conf
++++ b/single-node/config/wazuh_cluster/wazuh_manager.conf
+@@ -224 +223,0 @@
+-  <!--
+@@ -226 +225,4 @@
+-    active-response options here
++     <disabled>no</disabled>
++    <command>firewall-drop</command>
++    <location>local</location>
++    <timeout>120</timeout>
+@@ -228,2 +230 @@
+-  -->
+-
++ 
+@@ -305,0 +307,6 @@
++<integration>
++    <name>shuffle</name>
++    <hook_url>http://SHUFFLE_HOST:3001/api/v1/hooks/WEBHOOK_ID</hook_url>
++    <level>5</level>
++    <alert_format>json</alert_format>
++</integration>
+diff --git a/single-node/docker-compose.yml b/single-node/docker-compose.yml
+index 7c8eb735..14d4a43b 100644
+--- a/single-node/docker-compose.yml
++++ b/single-node/docker-compose.yml
+@@ -76 +76 @@ services:
+-      - 443:5601
++      - 8443:5601
