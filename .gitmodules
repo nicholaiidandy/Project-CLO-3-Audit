@@ -1,0 +1,6 @@
+[submodule "wazuh-docker"]
+	path = wazuh-docker
+	url = https://github.com/wazuh/wazuh-docker.git
+[submodule "Shuffle"]
+	path = Shuffle
+	url = https://github.com/Shuffle/Shuffle.git
